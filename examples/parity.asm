@@ -1,0 +1,5 @@
+IN R0
+SET R1, 1
+AND R0, R1
+OUT R0
+HALT
