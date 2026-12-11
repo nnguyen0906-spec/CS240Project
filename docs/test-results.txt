@@ -1,0 +1,48 @@
+test_fibonacci_byte_wrap (test_demos.DemoTests.test_fibonacci_byte_wrap) ... ok
+test_fibonacci_eight_terms (test_demos.DemoTests.test_fibonacci_eight_terms) ... ok
+test_fibonacci_empty (test_demos.DemoTests.test_fibonacci_empty) ... ok
+test_fibonacci_one_term (test_demos.DemoTests.test_fibonacci_one_term) ... ok
+test_tally_from_saved_binary (test_demos.DemoTests.test_tally_from_saved_binary) ... ok
+test_tally_missing_sample (test_demos.DemoTests.test_tally_missing_sample) ... ok
+test_tally_mixed (test_demos.DemoTests.test_tally_mixed) ... ok
+test_tally_no_samples (test_demos.DemoTests.test_tally_no_samples) ... ok
+test_tally_sum_wrap_and_even_values (test_demos.DemoTests.test_tally_sum_wrap_and_even_values) ... ok
+test_all_twelve_encodings (test_kit8.AssemblerTests.test_all_twelve_encodings) ... ok
+test_comments_blank_lines_and_label_address (test_kit8.AssemblerTests.test_comments_blank_lines_and_label_address) ... ok
+test_duplicate_label (test_kit8.AssemblerTests.test_duplicate_label) ... ok
+test_instruction_and_register_names_are_uppercase (test_kit8.AssemblerTests.test_instruction_and_register_names_are_uppercase) ... ok
+test_invalid_decimal_bytes (test_kit8.AssemblerTests.test_invalid_decimal_bytes) ... ok
+test_invalid_label (test_kit8.AssemblerTests.test_invalid_label) ... ok
+test_invalid_register (test_kit8.AssemblerTests.test_invalid_register) ... ok
+test_label_without_instruction (test_kit8.AssemblerTests.test_label_without_instruction) ... ok
+test_labels_are_case_sensitive (test_kit8.AssemblerTests.test_labels_are_case_sensitive) ... ok
+test_maximum_program_and_last_address (test_kit8.AssemblerTests.test_maximum_program_and_last_address) ... ok
+test_missing_or_extra_commas (test_kit8.AssemblerTests.test_missing_or_extra_commas) ... ok
+test_program_too_long (test_kit8.AssemblerTests.test_program_too_long) ... ok
+test_undefined_label (test_kit8.AssemblerTests.test_undefined_label) ... ok
+test_unknown_instruction (test_kit8.AssemblerTests.test_unknown_instruction) ... ok
+test_output_remains_visible_before_runtime_error (test_kit8.CommandLineTests.test_output_remains_visible_before_runtime_error) ... ok
+test_source_to_little_endian_binary_to_output (test_kit8.CommandLineTests.test_source_to_little_endian_binary_to_output) ... ok
+test_truncated_binary_reports_error (test_kit8.CommandLineTests.test_truncated_binary_reports_error) ... ok
+test_add_wraps (test_kit8.SimulatorTests.test_add_wraps) ... ok
+test_countdown_example (test_kit8.SimulatorTests.test_countdown_example) ... ok
+test_data_address_255_and_register_independence (test_kit8.SimulatorTests.test_data_address_255_and_register_independence) ... ok
+test_decoder_accepts_exactly_the_valid_words (test_kit8.SimulatorTests.test_decoder_accepts_exactly_the_valid_words) ... ok
+test_even_parity_example (test_kit8.SimulatorTests.test_even_parity_example) ... ok
+test_fetch_past_program (test_kit8.SimulatorTests.test_fetch_past_program) ... ok
+test_halt_stops_before_next_word (test_kit8.SimulatorTests.test_halt_stops_before_next_word) ... ok
+test_input_order_and_byte_boundaries (test_kit8.SimulatorTests.test_input_order_and_byte_boundaries) ... ok
+test_invalid_input (test_kit8.SimulatorTests.test_invalid_input) ... ok
+test_invalid_instruction_words (test_kit8.SimulatorTests.test_invalid_instruction_words) ... ok
+test_missing_input (test_kit8.SimulatorTests.test_missing_input) ... ok
+test_next_run_resets_all_machine_state (test_kit8.SimulatorTests.test_next_run_resets_all_machine_state) ... ok
+test_odd_parity_example (test_kit8.SimulatorTests.test_odd_parity_example) ... ok
+test_or (test_kit8.SimulatorTests.test_or) ... ok
+test_program_counter_does_not_wrap (test_kit8.SimulatorTests.test_program_counter_does_not_wrap) ... ok
+test_score_example (test_kit8.SimulatorTests.test_score_example) ... ok
+test_subtract_wraps (test_kit8.SimulatorTests.test_subtract_wraps) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 0.726s
+
+OK

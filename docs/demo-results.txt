@@ -1,0 +1,27 @@
+$ python kit8.py examples/fibonacci.asm 8
+0
+1
+1
+2
+3
+5
+8
+13
+[exit 0]
+
+$ python kit8.py examples/odd_tally.asm 6 4 7 3 8 5 2
+3
+15
+[exit 0]
+
+$ python kit8.py --assemble tally.bin examples/odd_tally.asm
+[exit 0]
+
+$ python kit8.py --binary tally.bin 6 4 7 3 8 5 2
+3
+15
+[exit 0]
+
+$ python kit8.py examples/odd_tally.asm 2 7
+pc 3: input missing
+[exit 1]
