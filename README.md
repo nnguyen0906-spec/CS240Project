@@ -1,43 +1,47 @@
-# Kit-8 | CS 240 Module 2 | Nhan Nguyen and Malachi Winder
+# Kit-8 assembly language
 
-Kit-8 is a byte-oriented assembly language with four registers, 256 data cells, and up to 256 instructions in a separate code area. This implementation assembles all 12 instructions from the Module 1 specification and executes their actual 16-bit encodings.
+CS 240 final project, Route 1. Nhan Nguyen and Malachi Winder.
 
-## Build and run
+Kit-8 turns a small assembly program into 16-bit machine instructions and runs them on a simulated 8-bit computer. The assembler, binary loader and simulator share the same instruction definitions. The two final demos are Fibonacci and an odd-value tally.
 
-Extract the ZIP and open a terminal in the `Kit-8-Module-2` folder. Use Python 3.10 or newer. The project uses the Python standard library and runs directly from source. No separate build or package installation is required. If your terminal uses `python3` or `py`, substitute that command for `python`.
+## Run from the repository root
 
-```text
+Use Python 3.10 or newer. The project uses only the Python standard library. On Windows, use `py` if that is how Python is installed. On macOS or Linux, `python3` also works.
+
+```sh
 python --version
-python kit8.py examples/score.asm
-python kit8.py examples/countdown.asm
-python kit8.py examples/parity.asm 13
-python kit8.py examples/parity.asm 8
+python kit8.py examples/fibonacci.asm 8
+python kit8.py examples/odd_tally.asm 6 4 7 3 8 5 2
+python -m unittest discover -v
 ```
 
-Each `IN` consumes the next command-line value after the file name. Supply unsigned decimal values from `0` through `255`. Each `OUT` prints one unsigned decimal value on its own line. Diagnostics go to standard error with exit status `1` for assembly or execution errors. Any output printed before an execution error stays visible.
+| Program | Input | Expected output | Observed output |
+|---|---|---|---|
+| Fibonacci | 8 terms | 0, 1, 1, 2, 3, 5, 8, 13 | 0, 1, 1, 2, 3, 5, 8, 13 |
+| Odd tally | 6 samples followed by 4, 7, 3, 8, 5, 2 | 3 odd values, sum 15 | 3, then 15 |
 
-To assemble a binary file and execute it separately, put the option before the input file path. Binary files contain consecutive 16-bit words in little-endian order.
+Each output number appears on its own line. Fibonacci holds two successive terms in registers and saves a value to memory before updating the pair. Odd tally branches on each sample's low bit and keeps separate count and sum cells. Both use byte arithmetic, so 255 + 1 gives 0.
 
-```text
-python kit8.py --assemble countdown.bin examples/countdown.asm
-python kit8.py --binary countdown.bin
+## Save and run machine code
+
+```sh
+python kit8.py --assemble tally.bin examples/odd_tally.asm
+python kit8.py --binary tally.bin 6 4 7 3 8 5 2
 ```
 
-## Tests and included files
+The first command writes 40 bytes and exits quietly. The second reads that file and prints 3 and 15. Input comes from decimal command-line arguments. Diagnostics go to standard error and produce exit status 1 for invalid assembly or execution.
 
-```text
-python -m unittest -v test_kit8
-```
+## Test results and deliverables
 
-| File | Contents |
-|---|---|
-| `kit8.py` | Two-pass assembler, instruction decoder, simulator, and command-line entry point |
-| `examples/*.asm` | The three programs from Module 1 |
-| `test_kit8.py` | 34 automated tests covering source syntax, encodings, execution, errors, and the command line |
-| `RESULTS.txt` | Captured outputs from the examples and the test suite |
-| `DEMO.md` | Short source-to-binary demonstration and a diagnostic example |
-| `PROGRESS_REPORT.md` | Completed work, approval status, and implementation decisions |
+The final run passed 43 tests: 14 assembler, 17 simulator/decoder, 3 original command-line tests and 9 final-demo tests. One of the simulator tests checks all 65,536 possible instruction words.
 
-## AI Acknowledgement
+- [Full test output](docs/test-results.txt) and [demo transcripts](docs/demo-results.txt)
+- [Language and encoding reference](docs/language.md)
+- [Recording guide with timings and commands](docs/recording-guide.md)
+- [Five-slide presentation](docs/Kit8_Presentation.pptx)
+- [Five-page report](docs/Kit8_Report.pdf)
+- [Reference implementation](kit8.py), [Module 2 tests](test_kit8.py) and [final demo tests](test_demos.py)
 
-AI was used to help draft, scaffold, and brainstorm ideas for this project.
+## Sources and collaboration
+
+The language follows the team's CS 240 Module 1 specification. Its implementation and original 34 tests come from the team's Module 2 submission. OpenAI ChatGPT/Codex assisted with the earlier design and scaffolding, developed the final example programs and additional tests, and helped prepare the documentation, slides and report.
