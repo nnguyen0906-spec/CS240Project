@@ -4,7 +4,12 @@ CS 240 final project, Route 1. Nhan Nguyen and Malachi Winder.
 
 Kit-8 turns a small assembly program into 16-bit machine instructions and runs them on a simulated 8-bit computer. The assembler, binary loader and simulator share the same instruction definitions. The two final demos are Fibonacci and an odd-value tally.
 
-## Run from the repository root
+## Clone and run
+
+```sh
+git clone https://github.com/nnguyen0906-spec/CS240Project.git
+cd CS240Project
+```
 
 Use Python 3.10 or newer. The project uses only the Python standard library. On Windows, use `py` if that is how Python is installed. On macOS or Linux, `python3` also works.
 
@@ -33,7 +38,7 @@ The first command writes 40 bytes and exits quietly. The second reads that file 
 
 ## Test results and deliverables
 
-The final run passed 43 tests: 14 assembler, 17 simulator/decoder, 3 original command-line tests and 9 final-demo tests. One of the simulator tests checks all 65,536 possible instruction words.
+All 43 tests passed. The suite includes 14 assembler tests, 17 simulator and decoder tests, 3 original command-line tests and 9 final-demo tests. One decoder test checks all 65,536 possible instruction words.
 
 - [Full test output](docs/test-results.txt) and [demo transcripts](docs/demo-results.txt)
 - [Language and encoding reference](docs/language.md)
